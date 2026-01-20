@@ -1,0 +1,617 @@
+-- ╔═══════════════════════════════════════╗
+-- ║     TUNGDUMPEOS - PROFESSIONAL DUMPER  ║
+-- ║     Creado por: Tralaleros Scripts    ║
+-- ║     Versión: 3.0 Ultimate             ║
+-- ╚═══════════════════════════════════════╝
+
+wait(0.5)
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Limpiar GUI anterior
+if playerGui:FindFirstChild("TungDumpeosGUI") then
+    playerGui:FindFirstChild("TungDumpeosGUI"):Destroy()
+end
+
+-- ═══════════════════════════════════════
+--        CREAR SCREENGUI PRINCIPAL
+-- ═══════════════════════════════════════
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "TungDumpeosGUI"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.DisplayOrder = 1000
+screenGui.Parent = playerGui
+
+-- Botón principal para abrir panel
+local openButton = Instance.new("TextButton")
+openButton.Name = "OpenButton"
+openButton.Size = UDim2.new(0, 200, 0, 60)
+openButton.Position = UDim2.new(0.5, -100, 0.05, 0)
+openButton.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+openButton.BorderSizePixel = 0
+openButton.Text = ""
+openButton.AutoButtonColor = false
+openButton.ZIndex = 10
+openButton.Parent = screenGui
+
+local openCorner = Instance.new("UICorner")
+openCorner.CornerRadius = UDim.new(0, 12)
+openCorner.Parent = openButton
+
+local openStroke = Instance.new("UIStroke")
+openStroke.Color = Color3.fromRGB(255, 200, 0)
+openStroke.Thickness = 2
+openStroke.Transparency = 0.3
+openStroke.Parent = openButton
+
+local openGradient = Instance.new("UIGradient")
+openGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 215, 0)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 165, 0))
+}
+openGradient.Rotation = 45
+openGradient.Parent = openButton
+
+-- Icono del botón (Tralalero emoji)
+local openIcon = Instance.new("TextLabel")
+openIcon.Size = UDim2.new(0, 40, 0, 40)
+openIcon.Position = UDim2.new(0, 10, 0.5, -20)
+openIcon.BackgroundTransparency = 1
+openIcon.Text = "🎺"
+openIcon.TextSize = 30
+openIcon.ZIndex = 11
+openIcon.Parent = openButton
+
+local openTitle = Instance.new("TextLabel")
+openTitle.Size = UDim2.new(1, -60, 0.6, 0)
+openTitle.Position = UDim2.new(0, 55, 0, 5)
+openTitle.BackgroundTransparency = 1
+openTitle.Text = "TungDumpeos"
+openTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+openTitle.Font = Enum.Font.GothamBold
+openTitle.TextSize = 18
+openTitle.TextXAlignment = Enum.TextXAlignment.Left
+openTitle.ZIndex = 11
+openTitle.Parent = openButton
+
+local openSubtitle = Instance.new("TextLabel")
+openSubtitle.Size = UDim2.new(1, -60, 0.4, 0)
+openSubtitle.Position = UDim2.new(0, 55, 0.6, 0)
+openSubtitle.BackgroundTransparency = 1
+openSubtitle.Text = "by Tralaleros Scripts"
+openSubtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+openSubtitle.Font = Enum.Font.Gotham
+openSubtitle.TextSize = 11
+openSubtitle.TextXAlignment = Enum.TextXAlignment.Left
+openSubtitle.ZIndex = 11
+openSubtitle.Parent = openButton
+
+-- ═══════════════════════════════════════
+--          PANEL PRINCIPAL
+-- ═══════════════════════════════════════
+
+local mainPanel = Instance.new("Frame")
+mainPanel.Name = "MainPanel"
+mainPanel.Size = UDim2.new(0, 600, 0, 500)
+mainPanel.Position = UDim2.new(0.5, -300, 0.5, -250)
+mainPanel.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+mainPanel.BorderSizePixel = 0
+mainPanel.Visible = false
+mainPanel.ZIndex = 5
+mainPanel.Parent = screenGui
+
+local panelCorner = Instance.new("UICorner")
+panelCorner.CornerRadius = UDim.new(0, 18)
+panelCorner.Parent = mainPanel
+
+local panelStroke = Instance.new("UIStroke")
+panelStroke.Color = Color3.fromRGB(255, 200, 0)
+panelStroke.Thickness = 3
+panelStroke.Transparency = 0.2
+panelStroke.Parent = mainPanel
+
+-- Sombra del panel
+local panelShadow = Instance.new("ImageLabel")
+panelShadow.BackgroundTransparency = 1
+panelShadow.Position = UDim2.new(0, -20, 0, -20)
+panelShadow.Size = UDim2.new(1, 40, 1, 40)
+panelShadow.ZIndex = 4
+panelShadow.Image = "rbxassetid://6014261993"
+panelShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+panelShadow.ImageTransparency = 0.4
+panelShadow.ScaleType = Enum.ScaleType.Slice
+panelShadow.SliceCenter = Rect.new(49, 49, 450, 450)
+panelShadow.Parent = mainPanel
+
+-- Header del panel
+local panelHeader = Instance.new("Frame")
+panelHeader.Size = UDim2.new(1, 0, 0, 90)
+panelHeader.BackgroundColor3 = Color3.fromRGB(255, 200, 0)
+panelHeader.BorderSizePixel = 0
+panelHeader.ZIndex = 6
+panelHeader.Parent = mainPanel
+
+local headerCorner = Instance.new("UICorner")
+headerCorner.CornerRadius = UDim.new(0, 18)
+headerCorner.Parent = panelHeader
+
+local headerGradient = Instance.new("UIGradient")
+headerGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 215, 0)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 140, 0))
+}
+headerGradient.Rotation = 90
+headerGradient.Parent = panelHeader
+
+-- Logo Tralalero grande
+local headerIcon = Instance.new("TextLabel")
+headerIcon.Size = UDim2.new(0, 70, 0, 70)
+headerIcon.Position = UDim2.new(0, 15, 0.5, -35)
+headerIcon.BackgroundTransparency = 1
+headerIcon.Text = "🎺"
+headerIcon.TextSize = 50
+headerIcon.ZIndex = 7
+headerIcon.Parent = panelHeader
+
+local headerTitle = Instance.new("TextLabel")
+headerTitle.Size = UDim2.new(1, -100, 0, 40)
+headerTitle.Position = UDim2.new(0, 90, 0, 15)
+headerTitle.BackgroundTransparency = 1
+headerTitle.Text = "TUNGDUMPEOS PRO"
+headerTitle.TextColor3 = Color3.fromRGB(30, 30, 35)
+headerTitle.Font = Enum.Font.GothamBold
+headerTitle.TextSize = 26
+headerTitle.TextXAlignment = Enum.TextXAlignment.Left
+headerTitle.ZIndex = 7
+headerTitle.Parent = panelHeader
+
+local headerSubtitle = Instance.new("TextLabel")
+headerSubtitle.Size = UDim2.new(1, -100, 0, 25)
+headerSubtitle.Position = UDim2.new(0, 90, 0, 55)
+headerSubtitle.BackgroundTransparency = 1
+headerSubtitle.Text = "Creado por Tralaleros Scripts • Versión 3.0"
+headerSubtitle.TextColor3 = Color3.fromRGB(60, 60, 70)
+headerSubtitle.Font = Enum.Font.GothamMedium
+headerSubtitle.TextSize = 13
+headerSubtitle.TextXAlignment = Enum.TextXAlignment.Left
+headerSubtitle.ZIndex = 7
+headerSubtitle.Parent = panelHeader
+
+-- Botón cerrar
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 45, 0, 45)
+closeButton.Position = UDim2.new(1, -60, 0, 22)
+closeButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+closeButton.BorderSizePixel = 0
+closeButton.Text = "✕"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextSize = 22
+closeButton.ZIndex = 8
+closeButton.Parent = panelHeader
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(1, 0)
+closeCorner.Parent = closeButton
+
+-- Información del juego
+local gameInfoFrame = Instance.new("Frame")
+gameInfoFrame.Size = UDim2.new(1, -40, 0, 80)
+gameInfoFrame.Position = UDim2.new(0, 20, 0, 110)
+gameInfoFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+gameInfoFrame.BackgroundTransparency = 0.3
+gameInfoFrame.BorderSizePixel = 0
+gameInfoFrame.ZIndex = 6
+gameInfoFrame.Parent = mainPanel
+
+local infoCorner = Instance.new("UICorner")
+infoCorner.CornerRadius = UDim.new(0, 12)
+infoCorner.Parent = gameInfoFrame
+
+local gameNameLabel = Instance.new("TextLabel")
+gameNameLabel.Size = UDim2.new(1, -20, 0, 30)
+gameNameLabel.Position = UDim2.new(0, 10, 0, 10)
+gameNameLabel.BackgroundTransparency = 1
+gameNameLabel.Text = "🎮 Juego: Cargando..."
+gameNameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+gameNameLabel.Font = Enum.Font.GothamBold
+gameNameLabel.TextSize = 15
+gameNameLabel.TextXAlignment = Enum.TextXAlignment.Left
+gameNameLabel.ZIndex = 7
+gameNameLabel.Parent = gameInfoFrame
+
+local placeIdLabel = Instance.new("TextLabel")
+placeIdLabel.Size = UDim2.new(1, -20, 0, 20)
+placeIdLabel.Position = UDim2.new(0, 10, 0, 42)
+placeIdLabel.BackgroundTransparency = 1
+placeIdLabel.Text = "📌 Place ID: " .. game.PlaceId
+placeIdLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+placeIdLabel.Font = Enum.Font.Gotham
+placeIdLabel.TextSize = 12
+placeIdLabel.TextXAlignment = Enum.TextXAlignment.Left
+placeIdLabel.ZIndex = 7
+placeIdLabel.Parent = gameInfoFrame
+
+-- Cargar nombre del juego
+task.spawn(function()
+    pcall(function()
+        local info = game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
+        gameNameLabel.Text = "🎮 Juego: " .. info.Name
+    end)
+end)
+
+-- Panel de configuración
+local configFrame = Instance.new("Frame")
+configFrame.Size = UDim2.new(1, -40, 0, 130)
+configFrame.Position = UDim2.new(0, 20, 0, 210)
+configFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+configFrame.BackgroundTransparency = 0.3
+configFrame.BorderSizePixel = 0
+configFrame.ZIndex = 6
+configFrame.Parent = mainPanel
+
+local configCorner = Instance.new("UICorner")
+configCorner.CornerRadius = UDim.new(0, 12)
+configCorner.Parent = configFrame
+
+local configTitle = Instance.new("TextLabel")
+configTitle.Size = UDim2.new(1, -20, 0, 30)
+configTitle.Position = UDim2.new(0, 10, 0, 5)
+configTitle.BackgroundTransparency = 1
+configTitle.Text = "⚙️ CONFIGURACIÓN AVANZADA"
+configTitle.TextColor3 = Color3.fromRGB(255, 200, 0)
+configTitle.Font = Enum.Font.GothamBold
+configTitle.TextSize = 14
+configTitle.TextXAlignment = Enum.TextXAlignment.Left
+configTitle.ZIndex = 7
+configTitle.Parent = configFrame
+
+-- Opciones de configuración
+local configOptions = {
+    {name = "cleanTemp", text = "🧹 Limpiar objetos temporales", default = true},
+    {name = "removeChars", text = "👤 Remover personajes", default = true},
+    {name = "decompile", text = "📜 Decopilar scripts", default = true},
+    {name = "optimize", text = "⚡ Modo optimizado", default = true}
+}
+
+local checkboxes = {}
+
+for i, option in ipairs(configOptions) do
+    local yPos = 40 + (i - 1) * 22
+    
+    local checkbox = Instance.new("TextButton")
+    checkbox.Size = UDim2.new(0, 22, 0, 22)
+    checkbox.Position = UDim2.new(0, 15, 0, yPos)
+    checkbox.BackgroundColor3 = option.default and Color3.fromRGB(255, 200, 0) or Color3.fromRGB(50, 50, 55)
+    checkbox.BorderSizePixel = 0
+    checkbox.Text = option.default and "✓" or ""
+    checkbox.TextColor3 = Color3.fromRGB(0, 0, 0)
+    checkbox.Font = Enum.Font.GothamBold
+    checkbox.TextSize = 16
+    checkbox.ZIndex = 7
+    checkbox.Parent = configFrame
+    
+    local cbCorner = Instance.new("UICorner")
+    cbCorner.CornerRadius = UDim.new(0, 5)
+    cbCorner.Parent = checkbox
+    
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -50, 0, 22)
+    label.Position = UDim2.new(0, 42, 0, yPos)
+    label.BackgroundTransparency = 1
+    label.Text = option.text
+    label.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label.Font = Enum.Font.Gotham
+    label.TextSize = 13
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.ZIndex = 7
+    label.Parent = configFrame
+    
+    checkboxes[option.name] = {button = checkbox, enabled = option.default}
+    
+    checkbox.MouseButton1Click:Connect(function()
+        checkboxes[option.name].enabled = not checkboxes[option.name].enabled
+        checkbox.BackgroundColor3 = checkboxes[option.name].enabled and Color3.fromRGB(255, 200, 0) or Color3.fromRGB(50, 50, 55)
+        checkbox.Text = checkboxes[option.name].enabled and "✓" or ""
+    end)
+end
+
+-- BOTÓN PRINCIPAL DE DUMPEO
+local dumpButton = Instance.new("TextButton")
+dumpButton.Size = UDim2.new(0, 400, 0, 70)
+dumpButton.Position = UDim2.new(0.5, -200, 0, 360)
+dumpButton.BackgroundColor3 = Color3.fromRGB(255, 200, 0)
+dumpButton.BorderSizePixel = 0
+dumpButton.Text = ""
+dumpButton.AutoButtonColor = false
+dumpButton.ZIndex = 7
+dumpButton.Parent = mainPanel
+
+local dumpCorner = Instance.new("UICorner")
+dumpCorner.CornerRadius = UDim.new(0, 14)
+dumpCorner.Parent = dumpButton
+
+local dumpStroke = Instance.new("UIStroke")
+dumpStroke.Color = Color3.fromRGB(255, 255, 255)
+dumpStroke.Thickness = 2
+dumpStroke.Transparency = 0.7
+dumpStroke.Parent = dumpButton
+
+local dumpGradient = Instance.new("UIGradient")
+dumpGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 215, 0)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 140, 0))
+}
+dumpGradient.Rotation = 45
+dumpGradient.Parent = dumpButton
+
+local dumpIcon = Instance.new("TextLabel")
+dumpIcon.Size = UDim2.new(0, 50, 0, 50)
+dumpIcon.Position = UDim2.new(0, 20, 0.5, -25)
+dumpIcon.BackgroundTransparency = 1
+dumpIcon.Text = "💾"
+dumpIcon.TextSize = 35
+dumpIcon.ZIndex = 8
+dumpIcon.Parent = dumpButton
+
+local dumpText = Instance.new("TextLabel")
+dumpText.Size = UDim2.new(1, -90, 0, 35)
+dumpText.Position = UDim2.new(0, 75, 0, 10)
+dumpText.BackgroundTransparency = 1
+dumpText.Text = "INICIAR DUMPEO"
+dumpText.TextColor3 = Color3.fromRGB(20, 20, 25)
+dumpText.Font = Enum.Font.GothamBold
+dumpText.TextSize = 24
+dumpText.TextXAlignment = Enum.TextXAlignment.Left
+dumpText.ZIndex = 8
+dumpText.Parent = dumpButton
+
+local dumpSubtext = Instance.new("TextLabel")
+dumpSubtext.Size = UDim2.new(1, -90, 0, 20)
+dumpSubtext.Position = UDim2.new(0, 75, 0, 45)
+dumpSubtext.BackgroundTransparency = 1
+dumpSubtext.Text = "Presiona para comenzar el proceso"
+dumpSubtext.TextColor3 = Color3.fromRGB(60, 60, 70)
+dumpSubtext.Font = Enum.Font.Gotham
+dumpSubtext.TextSize = 12
+dumpSubtext.TextXAlignment = Enum.TextXAlignment.Left
+dumpSubtext.ZIndex = 8
+dumpSubtext.Parent = dumpButton
+
+-- Barra de progreso
+local progressFrame = Instance.new("Frame")
+progressFrame.Size = UDim2.new(1, -40, 0, 40)
+progressFrame.Position = UDim2.new(0, 20, 0, 445)
+progressFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+progressFrame.BorderSizePixel = 0
+progressFrame.Visible = false
+progressFrame.ZIndex = 6
+progressFrame.Parent = mainPanel
+
+local progCorner = Instance.new("UICorner")
+progCorner.CornerRadius = UDim.new(0, 10)
+progCorner.Parent = progressFrame
+
+local progressBar = Instance.new("Frame")
+progressBar.Size = UDim2.new(0, 0, 1, 0)
+progressBar.BackgroundColor3 = Color3.fromRGB(255, 200, 0)
+progressBar.BorderSizePixel = 0
+progressBar.ZIndex = 7
+progressBar.Parent = progressFrame
+
+local progBarCorner = Instance.new("UICorner")
+progBarCorner.CornerRadius = UDim.new(0, 10)
+progBarCorner.Parent = progressBar
+
+local progressText = Instance.new("TextLabel")
+progressText.Size = UDim2.new(1, 0, 1, 0)
+progressText.BackgroundTransparency = 1
+progressText.Text = "0%"
+progressText.TextColor3 = Color3.fromRGB(255, 255, 255)
+progressText.Font = Enum.Font.GothamBold
+progressText.TextSize = 16
+progressText.ZIndex = 8
+progressText.Parent = progressFrame
+
+-- ═══════════════════════════════════════
+--         FUNCIONES PRINCIPALES
+-- ═══════════════════════════════════════
+
+local isDumping = false
+
+local function updateProgress(percent, status)
+    progressFrame.Visible = true
+    progressBar:TweenSize(UDim2.new(percent / 100, 0, 1, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.3, true)
+    progressText.Text = math.floor(percent) .. "% - " .. status
+    task.wait(0.1)
+end
+
+local function cleanGameState()
+    local cleaned = 0
+    
+    for _, obj in pairs(game:GetDescendants()) do
+        pcall(function()
+            if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or 
+               obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") then
+                if obj.Enabled then
+                    obj.Enabled = false
+                    cleaned = cleaned + 1
+                end
+            end
+            
+            if obj:IsA("Sound") and obj.IsPlaying then
+                obj:Stop()
+                cleaned = cleaned + 1
+            end
+            
+            if obj:IsA("Animator") then
+                for _, track in pairs(obj:GetPlayingAnimationTracks()) do
+                    track:Stop()
+                end
+            end
+        end)
+    end
+    
+    return cleaned
+end
+
+local function performDump()
+    if isDumping then return end
+    isDumping = true
+    
+    dumpButton.BackgroundColor3 = Color3.fromRGB(180, 140, 0)
+    dumpText.Text = "PROCESANDO..."
+    dumpSubtext.Text = "No cierres el juego"
+    
+    task.spawn(function()
+        updateProgress(10, "Iniciando...")
+        task.wait(0.3)
+        
+        if checkboxes.cleanTemp.enabled then
+            updateProgress(25, "Limpiando efectos...")
+            local count = cleanGameState()
+            print("✓ Limpiados " .. count .. " efectos")
+            task.wait(0.3)
+        end
+        
+        updateProgress(40, "Verificando exploit...")
+        
+        if saveinstance then
+            local options = {
+                mode = checkboxes.optimize.enabled and "optimized" or "full",
+                noscripts = false,
+                decompile = checkboxes.decompile.enabled and (decompile ~= nil),
+                timeout = 60,
+                RemovePlayerCharacters = checkboxes.removeChars.enabled,
+                SavePlayers = false,
+                SaveNonCreatable = false,
+                ShowProgress = false
+            }
+            
+            updateProgress(60, "Dumpeando juego...")
+            
+            local success, err = pcall(function()
+                saveinstance(options)
+            end)
+            
+            if success then
+                updateProgress(100, "¡Completado!")
+                
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "✅ TungDumpeos",
+                    Text = "Dump completado! Revisa tu carpeta workspace/",
+                    Duration = 5
+                })
+                
+                dumpText.Text = "¡COMPLETADO!"
+                dumpSubtext.Text = "Archivo: workspace/game.rbxl"
+                dumpButton.BackgroundColor3 = Color3.fromRGB(100, 200, 100)
+            else
+                updateProgress(0, "Error")
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "❌ Error",
+                    Text = tostring(err),
+                    Duration = 5
+                })
+                
+                dumpText.Text = "ERROR"
+                dumpSubtext.Text = tostring(err)
+                dumpButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            end
+        else
+            updateProgress(50, "Método alternativo...")
+            
+            local data = {
+                PlaceId = game.PlaceId,
+                Services = {}
+            }
+            
+            for _, service in pairs(game:GetChildren()) do
+                if service.Name ~= "Players" then
+                    table.insert(data.Services, {
+                        Name = service.Name,
+                        ClassName = service.ClassName
+                    })
+                end
+            end
+            
+            local json = game:GetService("HttpService"):JSONEncode(data)
+            
+            if writefile then
+                writefile("tungdumpeos_" .. game.PlaceId .. ".json", json)
+                updateProgress(100, "Guardado!")
+                dumpText.Text = "DATOS GUARDADOS"
+                dumpSubtext.Text = "workspace/tungdumpeos_" .. game.PlaceId .. ".json"
+            end
+        end
+        
+        task.wait(3)
+        progressFrame.Visible = false
+        isDumping = false
+        
+        dumpButton.BackgroundColor3 = Color3.fromRGB(255, 200, 0)
+        dumpText.Text = "INICIAR DUMPEO"
+        dumpSubtext.Text = "Presiona para comenzar el proceso"
+    end)
+end
+
+-- ═══════════════════════════════════════
+--            CONEXIONES
+-- ═══════════════════════════════════════
+
+openButton.MouseButton1Click:Connect(function()
+    mainPanel.Visible = not mainPanel.Visible
+end)
+
+closeButton.MouseButton1Click:Connect(function()
+    mainPanel.Visible = false
+end)
+
+dumpButton.MouseButton1Click:Connect(function()
+    performDump()
+end)
+
+-- Arrastre del panel
+local dragging, dragInput, dragStart, startPos
+
+mainPanel.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = mainPanel.Position
+    end
+end)
+
+mainPanel.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+mainPanel.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        local delta = input.Position - dragStart
+        mainPanel.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+-- ═══════════════════════════════════════
+print("╔═══════════════════════════════════════╗")
+print("║     ✅ TUNGDUMPEOS CARGADO           ║")
+print("║     🎺 By Tralaleros Scripts         ║")
+print("║     📦 Versión 1.0 Ultimate          ║")
+print("╚═══════════════════════════════════════╝")
